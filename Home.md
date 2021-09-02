@@ -97,69 +97,7 @@ Take special note of the XML embedded in a comment. This is metadata that is req
 
 - `<refreshPolicy>` and `<refreshTimeOffset>` control the frequency and timing at which measurements are taken. See details below.
 
-### Email
-
-#### Templates
-
-TDQ supports parametrised email templates to simplify core code and allow customisation of the messaging. The `EmailSend` Procedure can take an Box Table Object Name as a parameter. The Object Name must correspond to an configuration object in the Box table with a text content value, otherwise the procedure will exit in error. The text content is parsed as follows:
-
-- *$PARAMETERn$* (where n is 1 to 5): Replaced with supplied *@Parameter1* to *@Parameter5* values.
-
-- `\\n\\r`, `\\n`, `\\r` replaced with CRLF’s (in that order)
-
-- `\\t` replaced with tab characters
-
-- Above can all be escaped with a `\\` (e.g. `\\$PARAMETER1$` or `\\\\n`)
-
-> :warning:
-> 
-> Any instance of a double backslash `\\\\` will be substituted with a single backslash `\\`
-
-## Design
-
-### Add a Measure
-
-Measures are views in SQL, augmented with an embedded XML metadata block. Create a view with the following pattern:
-
-    CREATE OR ALTER VIEW [{HomeSchema}].[{HomePrefix}{MeasureViewPattern}]{unique token} AS
-    /*<measure>
-    <id>{uniqueidentifier}</id>
-    <code>{Measure Code}</code>
-    <description>{Description of measure}</description>
-    <refreshPolicy>{Continuous|Hourly|Daily|Mo|Tu|We|Th|Fr|Sa|Su}</description>
-    <refreshTimeOffset>{HH:mm}</description>
-    </measure>*/
-    SELECT Column
-    FROM Table
-    WHERE Column=Value;
-
-Where in the name of the view:
-
--  *{HomeSchema}*, *{HomePrefix}* and *{MeasureViewPattern}* are the configuration parameters in the Box table.
-
-    > :warning: Warning
-    > 
-    > The schema, and the name of the view **must** be encapsulated with square brackets, such as \[schema\].\[full name of view\].
-    > This is not strictly required for TSQL, but is required by the `Pack` Procedure and `Unpack` Procedure.
-        
--   *{unique token}* is anything that makes the view name unique,
-    such as a measure code. This has no impact on operation and reporting.
-
-Take special note of the XML embedded in a comment. This is metadata that is required by TDQ:
-
-> :warning: Warning
-> 
-> tags are `<caseSensitive>`
-
-- `<id>{uniqueidentifier}</id>` stands for a GUID to track the measure even if the Measure Code changes. Use may the TSQL function `PRINT NEWID()` to generate one.
-
-- `<code>{Measure Code}</code>` stands for the unique organisation meaningful measure code
-
-- `<description>{Description of measure}</description>` stands for a organisation meaningful description of the data quality problem identified by the measure.
-
-- `<refreshPolicy>` and `<refreshTimeOffset>` control the frequency and timing at which measurements are taken. See details below.
-
-#### Refresh Policy
+### Refresh Policy
 
 The *Refresh Policy* and *Time Offset* are used to schedule measurement jobs. When the scheduling agent job runs, measures that meet the conditions determined by the combination of refresh policy and time offset will be scheduled. In this way define the *earliest* time at which a measurement will be taken. The precise time will depend on the scheduling agent job.
 
@@ -194,6 +132,24 @@ Because the refresh policy and time offset does not determine precisely when a m
 - :no_entry: With `<refreshPolicy>Hourly</refreshPolicy>` and `<refreshTimeOffset>01:00</refreshTimeOffset>` or greater, a **measurement will never be taken**. This is because the interpretation is "Every hour, one hour past the hour".
 
 By contrast `<refreshPolicy>Continuos</refreshPolicy>` always “catches up”. Regardless of when the last successful refresh was, as it was at least as `<refreshTimeOffset>` minutes ago a new measurement will be reattempted.
+
+## Email
+
+### Templates
+
+TDQ supports parametrised email templates to simplify core code and allow customisation of the messaging. The `EmailSend` Procedure can take an Box Table Object Name as a parameter. The Object Name must correspond to an configuration object in the Box table with a text content value, otherwise the procedure will exit in error. The text content is parsed as follows:
+
+- *$PARAMETERn$* (where n is 1 to 5): Replaced with supplied *@Parameter1* to *@Parameter5* values.
+
+- `\\n\\r`, `\\n`, `\\r` replaced with CRLF’s (in that order)
+
+- `\\t` replaced with tab characters
+
+- Above can all be escaped with a `\\` (e.g. `\\$PARAMETER1$` or `\\\\n`)
+
+> :warning:
+> 
+> Any instance of a double backslash `\\\\` will be substituted with a single backslash `\\`
 
 # Design
 
