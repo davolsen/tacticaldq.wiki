@@ -55,6 +55,24 @@ RefreshTimeOffsetDefault | Decimal      | The default refresh time offset for me
 ReportHistoryDays        | Decimal      | The maximum number of days for historical reporting outputs. This helps limit report refresh time.
 WorkingTimezoneName      | Text         | The timezone name for people who use TDQ (as opposed to the timezone set on the server, which is usually UTC). See https://en.wikipedia.org/wiki/List_of_time_zone_abbreviations for a list
 
+### Email Templates
+
+TDQ supports parametrised email templates to simplify core code and allow customisation of the messaging. The `EmailSend` Procedure can take an Box Table Object Name as a parameter. The Object Name must correspond to an configuration object in the Box table with a text content value, otherwise the procedure will exit in error. The text content is parsed as follows:
+
+- *$PARAMETERn$* (where n is 1 to 5): Replaced with supplied *@Parameter1* to *@Parameter5* values.
+
+- `\\n\\r`, `\\n`, `\\r` replaced with CRLF’s (in that order)
+
+- `\\t` replaced with tab characters
+
+- Above can all be escaped with a `\\` (e.g. `\\$PARAMETER1$` or `\\\\n`)
+
+> :warning:
+> 
+> Any instance of a double backslash `\\\\` will be substituted with a single backslash `\\`
+
+# Operation
+
 ## Add a Measure
 
 Measures are views in SQL, augmented with an embedded XML metadata block. Create a view with the following pattern:
@@ -132,24 +150,6 @@ Because the refresh policy and time offset does not determine precisely when a m
 - :no_entry: With `<refreshPolicy>Hourly</refreshPolicy>` and `<refreshTimeOffset>01:00</refreshTimeOffset>` or greater, a **measurement will never be taken**. This is because the interpretation is "Every hour, one hour past the hour".
 
 By contrast `<refreshPolicy>Continuos</refreshPolicy>` always “catches up”. Regardless of when the last successful refresh was, as it was at least as `<refreshTimeOffset>` minutes ago a new measurement will be reattempted.
-
-## Email
-
-### Templates
-
-TDQ supports parametrised email templates to simplify core code and allow customisation of the messaging. The `EmailSend` Procedure can take an Box Table Object Name as a parameter. The Object Name must correspond to an configuration object in the Box table with a text content value, otherwise the procedure will exit in error. The text content is parsed as follows:
-
-- *$PARAMETERn$* (where n is 1 to 5): Replaced with supplied *@Parameter1* to *@Parameter5* values.
-
-- `\\n\\r`, `\\n`, `\\r` replaced with CRLF’s (in that order)
-
-- `\\t` replaced with tab characters
-
-- Above can all be escaped with a `\\` (e.g. `\\$PARAMETER1$` or `\\\\n`)
-
-> :warning:
-> 
-> Any instance of a double backslash `\\\\` will be substituted with a single backslash `\\`
 
 # Design
 
