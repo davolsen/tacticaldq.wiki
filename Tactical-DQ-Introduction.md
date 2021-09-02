@@ -57,7 +57,7 @@ WorkingTimezoneName      | Text         | The timezone name for people who use T
 
 TDQ supports parametrised email templates to simplify core code and allow customisation of the messaging. The `EmailSend` Procedure can take an Box Table Object Name as a parameter. The Object Name must correspond to an configuration object in the Box table with a text content value, otherwise the procedure will exit in error. The text content is parsed as follows:
 
-- *$PARAMETERn$* (where n is 1 to 5): Replaced with supplied *@Parameter1* to *@Parameter5* values.
+- `$PARAMETERn$` (where n is 1 to 5): Replaced with supplied `@Parameter1` to `@Parameter5` values.
 
 - `\n\r`, `\n`, `\r` replaced with CRLF’s (in that order)
 
