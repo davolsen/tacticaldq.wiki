@@ -59,15 +59,15 @@ TDQ supports parametrised email templates to simplify core code and allow custom
 
 - *$PARAMETERn$* (where n is 1 to 5): Replaced with supplied *@Parameter1* to *@Parameter5* values.
 
-- `\\n\\r`, `\\n`, `\\r` replaced with CRLF’s (in that order)
+- `\n\r`, `\n`, `\r` replaced with CRLF’s (in that order)
 
-- `\\t` replaced with tab characters
+- `\t` replaced with tab characters
 
-- Above can all be escaped with a `\\` (e.g. `\\$PARAMETER1$` or `\\\\n`)
+- Above can all be escaped with a `\` (e.g. `\$PARAMETER1$` or `\\n`)
 
 > :warning:
 > 
-> Any instance of a double backslash `\\\\` will be substituted with a single backslash `\\`
+> Any instance of a double backslash `\\` will be substituted with a single backslash `\`
 
 # Operation
 
