@@ -32,8 +32,8 @@ ObjectName               | Content Type | Description / Usage
 -------------------------|--------------|-----------
 AgentCategoryName        | Text         | The category property for the SQL Server Agent that schedules refresh jobs
 AgentIntervalMinutes     | Decimal      | The time frequency at which the SQL Server Agent job runs
-HomePrefix               | Text         | Most TDQ Objects have this prefixed to their name. E.g., if 'dqina_', the Box Table would be called 'dqina_Box' This is used during pack and unpack procedures.
-HomeSchema               | Text         | Most TDQ Objects are created in this schema.
+:star:HomePrefix               | Text         | Most TDQ Objects have this prefixed to their name. E.g., if 'dqina_', the Box Table would be called 'dqina_Box' This is used during pack and unpack procedures.
+:star:HomeSchema               | Text         | Most TDQ Objects are created in this schema.
 License                  | Text         | The user license agreement which applies to TDQ
 MailErrorAddress         | Text         | When MailErrorReporting=1, this email address is sent error summaries
 MailErrorReporting       | Bit          | When =1, error summaries are emailed to the address configured in MailErrorAddress
@@ -47,7 +47,7 @@ MailServerSSL            | Bit          | If set to 1, SSL will be used for the 
 MailServerType           | Text         | The protocol used by the mail server. Either 'SMTP' or 'IMAP'.
 MailTemplateMeasureError | Text         | This is an email template. This template is used when sending error emails when a measure refresh fails
 MaxParallelMeasurements  | Decimal      | The maximum number of simultaneous measurement refresh jobs
-MeasureViewPattern       | Text         | A pattern, compatible with T-SQL "LIKE" predicates, that is used to identify which views are TDQ Measures. This is combined with the HomeSchema and HomePrefix. For example, if HomeSchema = 'dbo', HomePrefix is 'tdq_', and MeasureViewPattern=measure[_]%, then all views with the name dbo.tdq_measure_* are assumed to be TDQ measures
+:star:MeasureViewPattern       | Text         | A pattern, compatible with T-SQL "LIKE" predicates, that is used to identify which views are TDQ Measures. This is combined with the HomeSchema and HomePrefix. For example, if HomeSchema = 'dbo', HomePrefix is 'tdq_', and MeasureViewPattern=measure[_]%, then all views with the name dbo.tdq_measure_* are assumed to be TDQ measures
 RefreshPolicyDefault     | Text         | The default refresh policy for measure views when they do not define one. See Adding Measures and Refresh Policy sections
 RefreshTimeOffsetDefault | Decimal      | The default refresh time offset for measure views when they do not define one. See Adding Measures and Refresh Policy sections
 ReportHistoryDays        | Decimal      | The maximum number of days for historical reporting outputs. This helps limit report refresh time.
