@@ -164,9 +164,7 @@ This table contains only *current* cases. The `CaseHistory` Table retains a full
 
 [^1] Except `CaseProperty1` and `CaseValue1`. The Measure View should return at least one column of data, or it's not possible to locate the offending record in the system of record.
 
-[^2] Uses the SQL function `BINARY_CHECKSUM()`
-
-	> :information_source: Row checksum is from the measure view, **not** the `Cases` Table. Running `BINARY_CHECKSUM()` on the `Cases` Table will probably not get the same result due to type conversion and the `CasePropertiesExtended` column for views with 10+ columns.
+[^2] Uses the SQL function `BINARY_CHECKSUM()` :information_source: Row checksum is from the measure view, **not** the `Cases` Table. Running `BINARY_CHECKSUM()` on the `Cases` Table will probably not get the same result due to type conversion and the `CasePropertiesExtended` column for views with 10+ columns.
 
 
 ### `CaseHistory` Table
