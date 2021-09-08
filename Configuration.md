@@ -1,5 +1,3 @@
-# Configuration
-
 Tactical DQ is configured using the [`Box` table](Box). Rows with `ObjectType = 'CONF'` contain configuration values. The configuration value itself is stored in either the `DefinitionText`, `DefinitionDecimal`, `DefinitionDate` or `DefinitionBit` column. The table below lists all configuration values and the definition column used:
 
 ObjectName               | Content Type | Description / Usage

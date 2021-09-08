@@ -1,5 +1,3 @@
-# Add a Measure
-
 Measures are views in SQL, augmented with an embedded XML metadata block. Create a view with the following pattern:
 
     CREATE OR ALTER VIEW [{HomeSchema}].[{HomePrefix}{MeasureViewPattern}]{unique token} AS
@@ -16,12 +14,12 @@ Measures are views in SQL, augmented with an embedded XML metadata block. Create
 
 Where in the name of the view:
 
--  `{HomeSchema}`, `{HomePrefix}` and `{MeasureViewPattern}` are the [Config](Config) values in [`Box` table](Box).
+-  `{HomeSchema}`, `{HomePrefix}` and `{MeasureViewPattern}` are the [Config](Configuration) values in [`Box` table](Box).
 
     > :warning: Warning
     > 
     > The schema, and the name of the view **must** be encapsulated with \[square brackets\], such as `[dbo].[tdq_XX001]`.
-    > This is not strictly required for TSQL, but is required by the [`Pack`](PackProc) and [`Unpack`](Unpack) procedures.
+    > This is not strictly required for TSQL, but is required by the [`Pack`](PackProc) and [`Unpack`](Unpack-Procedure) procedures.
         
 -   *{unique token}* is anything that makes the view name unique,
     such as a measure code. This has no impact on operation and reporting.
@@ -55,8 +53,8 @@ The combination of `<refreshPolicy>` and `<refreshTimeOffset>` tags in the measu
 
 The *actual* time a measure is refreshed depends on:
 
-a. The [scheduling agent job](AgentJob), which runs at a set frequency ([Config](Config) value `AgentIntervalMinutes`). If the combination of `<refreshPolicy>` and `<refreshTimeOffset>` are not aligned to this frequency, then refresh will be delayed until the next time the job is run.
-b. The [`MeasurementJobs` queue](MeasurementJobsQueue), which is a First-in-first-out queue. Refresh will be delayed if there jobs ahead in the queue, and the maximum number of allowed simultaneous refreshes are currently underway ([Config](Config) value `SchedulerMaxParallelRefreshes`).
+a. The [scheduling agent job](AgentJob), which runs at a set frequency ([Config](Configuration) value `AgentIntervalMinutes`). If the combination of `<refreshPolicy>` and `<refreshTimeOffset>` are not aligned to this frequency, then refresh will be delayed until the next time the job is run.
+b. The [`MeasurementJobs` queue](MeasurementJobsQueue), which is a First-in-first-out queue. Refresh will be delayed if there jobs ahead in the queue, and the maximum number of allowed simultaneous refreshes are currently underway ([Config](Configuration) value `SchedulerMaxParallelRefreshes`).
 
 #### Example Scenarios
 

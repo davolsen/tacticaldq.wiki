@@ -1,25 +1,23 @@
-# Architecture
-
 ## Main Loop
 
 The main loop of TDQ is as follows:
 
 1. The *Scheduler Agent Job* executes the `Schedule` Procedure
-2. The `Schedule` Procedure uses the `Measures` View and [`Measurements` table](Measurements) to determine which measurements to refresh.
+2. The `Schedule` Procedure uses the `Measures` View and [`Measurements` table](Measurements-Table) to determine which measurements to refresh.
     1. Technically this is done by starting a “Conversation” on the *Scheduler Service*
     2. The `Measures` View calculates the earliest refresh date and time using the `<refreshPolicy>` and `<refreshTimeOffset>`.
     3. If the earliest refresh date is in the past, a measurement refresh job “Message” is added to the *MeasurementJobs Queue*
 2. When an message is added to the *MeasurementJobs Queue*, the 1RefreshFromQueue1 Procedure is executed
-    1. The *RefreshFromQueue Procedure* takes the next job off the `MeasurementJobs` Queue and fires the [`Refresh` procedure](Refresh)
+    1. The *RefreshFromQueue Procedure* takes the next job off the `MeasurementJobs` Queue and fires the [`Refresh` procedure](Refresh-Procedure)
     2. If there are more messages in the queue, the *RefreshFromQueue Procedure* will be executed again within an interval of approximately five seconds, to a set maximum limit of simultaneous executions set by the `MaxParallelMeasurements` configuration parameter (in the [`Box` table](Box))
 
 # Objects
 
 - [`Box` table](Box)
-- [`Measurements` table](Measurements)
-- [`Cases` table](Cases)
-- [`Refresh` procedure](Refresh)
-- [`Unpack` procedure](Unpack)
+- [`Measurements` table](Measurements-Table)
+- [`Cases` table](Cases-Table)
+- [`Refresh` procedure](Refresh-Procedure)
+- [`Unpack` procedure](Unpack-Procedure)
 
 # Extension
 

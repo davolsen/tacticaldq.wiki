@@ -1,6 +1,4 @@
-# `Measurements` Table
-
-A record of each measure refresh. Rows are added to this table by the [`Refresh` procedure](Refresh), and used by the `ReportMeasureDetail` View to provide a detailed accounting of case counts. This table should only contain rows of successful refreshes. Refreshes that ended in failure should not be in this table.
+A record of each measure refresh. Rows are added to this table by the [`Refresh` procedure](Refresh-Procedure), and used by the `ReportMeasureDetail` View to provide a detailed accounting of case counts. This table should only contain rows of successful refreshes. Refreshes that ended in failure should not be in this table.
 
 | Column | Type | Usage and Interpretation
 |--------|------|----

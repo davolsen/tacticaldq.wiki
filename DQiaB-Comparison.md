@@ -1,5 +1,3 @@
-# Comparison to “DQ-in-a-Box” (DQB)
-
 "DQ-in-a-Box" is a Deloitte owned project for a lightweight data quality monitoring framework. CatHerd Tactical DQ is inspired by this work.
 
 |DQB Concept   |TDQ Concept  |Commentary

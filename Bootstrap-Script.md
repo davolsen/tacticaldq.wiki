@@ -10,5 +10,5 @@ The *Bootstrap Script* installs and configures the TDQ framework in the followin
 3. Create a temporary table `#BoxTable` and insert all the TDQ objects into it
 4. Reteieves the the [`Box` table](Box) create script in `#BoxTable` and executes it
 5. Inserts the content of `#BoxTable` into the [`Box` table](Box)
-6. Reteieves the [`Unpack` procedure](Unpack) create script in `#BoxTable` and runs it
-7. Executes the [`Unpack` procedure](Unpack). This creates all the TDQ objects and executes configuration procedures. See details in the **Unpack Procedure** section.
+6. Reteieves the [`Unpack` procedure](Unpack-Procedure) create script in `#BoxTable` and runs it
+7. Executes the [`Unpack` procedure](Unpack-Procedure). This creates all the TDQ objects and executes configuration procedures. See details in the **Unpack Procedure** section.
