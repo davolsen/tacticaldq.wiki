@@ -15,7 +15,7 @@ The main loop of TDQ is as follows:
 
 # Objects
 
-- [`Box` table](Box Table)
+- [`Box` table](Box-Table)
 - [`Measurements` table](Measurements)
 - [`Cases` table](Cases)
 - [`Refresh` procedure](Refresh)
