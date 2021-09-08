@@ -1,4 +1,4 @@
-Tactical DQ is configured using the [`Box` table](Box). Rows with `ObjectType = 'CONF'` contain configuration values. The configuration value itself is stored in either the `DefinitionText`, `DefinitionDecimal`, `DefinitionDate` or `DefinitionBit` column. The table below lists all configuration values and the definition column used:
+Tactical DQ is configured using the [`Box` table](Box-Table). Rows with `ObjectType = 'CONF'` contain configuration values. The configuration value itself is stored in either the `DefinitionText`, `DefinitionDecimal`, `DefinitionDate` or `DefinitionBit` column. The table below lists all configuration values and the definition column used:
 
 ObjectName               | Content Type | Description / Usage
 -------------------------|--------------|-----------
@@ -27,7 +27,7 @@ WorkingTimezoneName      | Text         | The timezone name for people who use T
 
 ## Email Templates
 
-TDQ supports parametrised email templates to simplify core code and allow customisation of the messaging. The [`EmailSend` Procedure](MailSendProc) can take an [`Box` table](Box) `ObjectName` as a `@TemplateName` parameter. The supplied value must correspond to an row above, otherwise the procedure will exit in error. The `DefinitionText` is parsed as follows:
+TDQ supports parametrised email templates to simplify core code and allow customisation of the messaging. The [`EmailSend` Procedure](MailSendProc) can take an [`Box` table](Box-Table) `ObjectName` as a `@TemplateName` parameter. The supplied value must correspond to an row above, otherwise the procedure will exit in error. The `DefinitionText` is parsed as follows:
 
 
 - Anything escaped with a `\` (e.g. `\$PARAMETER1$` or `\\n`) is ignored

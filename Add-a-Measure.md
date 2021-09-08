@@ -14,7 +14,7 @@ Measures are views in SQL, augmented with an embedded XML metadata block. Create
 
 Where in the name of the view:
 
--  `{HomeSchema}`, `{HomePrefix}` and `{MeasureViewPattern}` are the [Config](Configuration) values in [`Box` table](Box).
+-  `{HomeSchema}`, `{HomePrefix}` and `{MeasureViewPattern}` are the [Config](Configuration) values in [`Box` table](Box-Table).
 
     > :warning: Warning
     > 
