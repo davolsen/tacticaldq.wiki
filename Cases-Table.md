@@ -7,13 +7,14 @@ This table contains only *current* cases. The `CaseHistory` Table retains a full
 | `CaseID` | `int` Primary Key identity | Automatically generated unique sequence number for the *case*.
 | `MeasureID` | `uniqueidentifier` | Reference to the *measure* to which this *case* related. Joins to the `Measures` View
 | `MeasurementID` | `int` | Reference the [`Measurements` table](Measurements-Table) row, from which the `TimestampStarted` and `TimestampCompleted` columns can be retrieved
-| `CaseProperty1` ... `CaseProperty9` | `nvarchar(128)` nullable[^1] | The name of the measure view column from which the related `CaseValue1` ... `CaseValue9` value was obtained
-| `CaseValue1` ... `CaseValue9` | `nvarchar(4000)` nullable | The value returned by measure view, from the column named in the related `CaseProperty1` ... `CaseProperty9`
-| `CasePropertiesExtended` | `nvarchar(4000)` nullable | A concatenation of columns and column values beyond the 9th, or as much will fit in 4000 characters. Takes format `Name10=Value10;Name11=Value11...`
-| `CaseChecksum` | `int` | The checksum value of the row from the measure view[^2].
-| `Identified` | `datetime2(0)` | The UTC date and time when the record was created. This is automatically set, and is part of the temporal table definition
+| `CaseValue1` ... `CaseValue9` | `nvarchar(4000)` nullable | The values returned by measure view. The column names are stored in the [`Measurements.CaseColumns` table column](Measurements-Table).
+| `CaseValuesExtended` | `nvarchar(4000)` nullable | A concatenation of columns and column values beyond the 9th, or as much will fit in 4000 characters. Takes format `Name10=Value10;Name11=Value11...`
+| `CaseChecksum` | `int` | The checksum value of the row from the measure view[^1].
+| `Identified` | `datetime2(0)` | The *UTC* date and time when the record was created. This is automatically set, and is part of the temporal table definition
 | `Resolved` | `datetime2(0)` | Part of the temporal table definition, gets automatically and permanently set to `9999-12-31 23:59:59`. This does not have a meaningful interpretation in the `Cases` Table, other than the simple meaning that the case is still current. There is a matching column in the `CaseHistory` which is set when a case is updated or deleted. 
 
-[^1] Except `CaseProperty1` and `CaseValue1`. The Measure View should return at least one column of data, or it's not possible to locate the offending record in the system of record.
+[^1] Uses the SQL function `BINARY_CHECKSUM()` :information_source: Row checksum is from the measure view, **not** the `Cases` Table. Running `BINARY_CHECKSUM()` on the `Cases` Table will probably not get the same result due to type conversion and the `CasePropertiesExtended` column for views with 10+ columns.
 
-[^2] Uses the SQL function `BINARY_CHECKSUM()` :information_source: Row checksum is from the measure view, **not** the `Cases` Table. Running `BINARY_CHECKSUM()` on the `Cases` Table will probably not get the same result due to type conversion and the `CasePropertiesExtended` column for views with 10+ columns.
+# CaseHistory table
+
+The `CaseHistory` table has the same schema as the `Cases` table, except that the `Resolve` column will be set to the *UTC* date and time when it was deleted. For details, see the [`Refresh` procedure](Refresh-Procedure]
