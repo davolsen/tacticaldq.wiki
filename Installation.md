@@ -20,4 +20,4 @@ The SQL Agent Job "Scheduler" will be named `{Database Name}_{@SchemaName}_{@Pre
 | `'dbo'`     | `'tdq\_'`| `dbo.tdq_Measures` |
 | `'dbo'`     | `'dq'`   | `dbo.dqMeasures`   |
 
-Once the variables have been set, the Bootstrap Script can be executed. This is detailed in the design section under `BootstrapScript` Procedure
+Once the variables have been set, the [`Bootstrap` script](Bootstrap-Script) can be executed.

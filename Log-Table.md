@@ -8,7 +8,7 @@ The `Log` table holds a history of activities performed by the Tactical DQ Core.
 | `LogTimestamp`         | `datetimeoffset(0)` default=`sysdatetimeoffset()` | The date and time the log entry was created
 | `LogSource`            | `nvarchar(128)`     nullable | The name of the object that generated the log entry, typically the name of a stored procedure
 | `MeasureID`            | `uniqueidentifier`  nullable | If the log entry is related to a specific measure, this relates to the [`Measure` view](Measure-View)
-| `MeasurementID`        | `int`               nullable | If the log entry is related to a specific measurement, this relates to the  [`Measurements` table](Measurements-Table)
+| `RefreshID`        | `int`               nullable | If the log entry is related to a specific refresh, this relates to the  [`Refreshes` table](Refreshes-Table)
 | `Code`                 | `nvarchar(100)`     nullable | General purpose field. The [`Refresh` procedure](Refresh-Procedure) for example will put the `MeasureCode` (from the [`Measures` view](Measures-View)). When `Error=1`, this is the error code.
 | `Error`                | `bit` default=`0`            | Marks the log entry as an error
 | `LogMessage`           | `nvarchar(4000)`    nullable | An informative message about the activity. When `Error=1` this is the error message.
@@ -23,8 +23,8 @@ Extends the `Log` table with additional columns:
 |------------------------------|---------------------|-------------------------
 | All columns from `Log` table | - | -
 | `MeasureCode`                | `nvarchar(100)`     | If the `MeasureID` is populated, this is the matching column from the [`Measures` view](Measures-View)
-| `MeasurementStarted`<br>`MeasurementCompleted`         | `datetimeoffset(0)` | If the `MeasurementID` is populated, these are the matching `TimestampStarted` and `TimestampCompleted` columns from the [`Measurements` table](Measurements-Table)
-| `MeasurementDurationSeconds` | `int`               | The difference between `MeasurementStarted` and `MeasurementCompleted` in seconds.
+| `RefreshStarted`<br>`RefreshCompleted`         | `datetimeoffset(0)` | If the `RefreshID` is populated, these are the matching `TimestampStarted` and `TimestampCompleted` columns from the [`Refreshes` table](Refreshes-Table)
+| `RefreshDurationSeconds` | `int`               | The difference between `RefreshStarted` and `RefreshCompleted` in seconds.
 
 ### `ReportLogXML`
 
@@ -36,14 +36,14 @@ An XML formatted version of the `ReportLog` view as follows:
     <Timestamp>{LogTimestamp}</Timestamp>
     <Source>{LogSource}</Source>
     <MeasureID>{MeasureID}</MeasureID>
-    <MeasurementID>{MeasurementID}</MeasurementID>
+    <RefreshID>{RefreshID}</RefreshID>
     <Code>{Code}</Code>
     <Error>{Error}</Error>
     <Message>{LogMessage}</Message>
     <MeasureCode>{Measures.MeasureCode}</MeasureCode>
-    <MeasurementStarted>{MeasurementStarted}</MeasurementStarted>
-    <MeasurementCompleted>{MeasurementCompleted}</MeasurementCompleted>
-    <MeasurementDurationSeconds>{MeasurementDurationSeconds}</MeasurementDurationSeconds>
+    <RefreshStarted>{RefreshStarted}</RefreshStarted>
+    <RefreshCompleted>{RefreshCompleted}</RefreshCompleted>
+    <RefreshDurationSeconds>{RefreshDurationSeconds}</RefreshDurationSeconds>
   </Entry>
   <Entry ID="11216">
     ...

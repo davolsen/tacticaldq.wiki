@@ -1,12 +1,12 @@
-The `Measurements` table holds a record of each *successful* measure refresh. Rows are added to this table by the [`Refresh` procedure](Refresh-Procedure). Each row in the [`Cases` table](Cases-Table) relates to a row in this table. This and used by various views to provide `ReportMeasureDetail` View to provide a detailed accounting of case counts. This table should only contain rows of successful refreshes. Refreshes that ended in failure should not be in this table.
+The `Refreshes` table holds a record of each *successful* measure refresh. Rows are added to this table by the [`Refresh` procedure](Refresh-Procedure). Each row in the [`Cases` table](Cases-Table) relates to a row in this table. This and used by various views to provide `ReportMeasureDetail` View to provide a detailed accounting of case counts. This table should only contain rows of successful refreshes. Refreshes that ended in failure should not be in this table.
 
-Each record in the `Measurements` table represents a measure refresh. This is discussed in more detail in the [`Refresh` procedure](Refresh-Procedure).
+Each record in the `Refreshes` table represents a measure refresh. This is discussed in more detail in the [`Refresh` procedure](Refresh-Procedure).
 
 ## Table Schema
 
 | Column | Type | Usage and Interpretation
 |--------|------|----
-| `MeasurementID` | `int`, Primary Key, identity | Automatically generated unique sequence number for the measurement.
+| `RefreshID` | `int`, Primary Key, identity | Automatically generated unique sequence number for the refresh.
 | `MeasureID` | `uniqueidentifier` | Reference to the measure itself. Joins to the `Measures` View
 | `CaseColumns` | `nvarchar(1178)` | A concatenated list of the column names that were returned by the measure view, in the format `[Col1],[Col2]...[Coln]`. The order matches the [`Cases.CaseValue1`...`CaseValuen` table columns](Cases-Table)
 | `TimestampStarted` | `datetimeoffset(0)` default=`SYSDATETIMEOFFSET()` | The date and time the measure refresh started.
@@ -15,19 +15,19 @@ Each record in the `Measurements` table represents a measure refresh. This is di
 
 ## Views
 
-### `ReportMeasurementsDetail` view
+### `ReportRefreshesDetail` view
 
 
-Augments the `Measurements` table with statistics from the [`Cases` table](Cases-Table) to provide a view of the changes resulting from a refresh.
+Augments the `Refreshes` table with statistics from the [`Cases` table](Cases-Table) to provide a view of the changes resulting from a refresh.
 
 | Column | Type | Usage and Interpretation
 |--------|------|----
- `MeasurementID     ` | `int              `  | From `Measurements` table
- `MeasureID         ` | `uniqueidentifier `  | From `Measurements` table
+ `RefreshID     ` | `int              `  | From `Refreshes` table
+ `MeasureID         ` | `uniqueidentifier `  | From `Refreshes` table
  `MeasureCode       ` | `nvarchar(100)`      | Matching column from the [`Measures` view](Measures-View)
- `TimestampStarted  ` | `datetimeoffset)(0)` | From `Measurements` table
- `TimestampCompleted` | `datetimeoffset)(0)` | From `Measurements` table
- `Recency           ` | `bigint           `  | A reverse sequence number starting at `1`, for each Measure, ordered using the `TimestampStarted` column. The most recent measurement for each measure is numbered `1`, the second most recent `2`, and so on.
+ `TimestampStarted  ` | `datetimeoffset)(0)` | From `Refreshes` table
+ `TimestampCompleted` | `datetimeoffset)(0)` | From `Refreshes` table
+ `Recency           ` | `bigint           `  | A reverse sequence number starting at `1`, for each Measure, ordered using the `TimestampStarted` column. The most recent refresh for each measure is numbered `1`, the second most recent `2`, and so on.
  `CasesOpening      ` | `int              `  | The count of cases for the measure before refresh. From the [`CasesSummary` function](CasesSummary-Function)
  `CasesResolved     ` | `int              `  | The count of cases that were in the [`Cases` table](Cases-Table) but not the measure view, and therefore considered to be resolved: `CasesOpening - CasesCarried`
  `CasesIdentified   ` | `int              `  | The count of cases that were in the measure view but not the [`Cases` table](Cases-Table), and are therefore new: `CasesClosing - CasesCarried`. Note that reoccurring cases that were not found in a prior refresh, but have been identified again are considered new.
@@ -36,13 +36,13 @@ Augments the `Measurements` table with statistics from the [`Cases` table](Cases
  `CasesChange       ` | `int              `  | The sum of identified and resolved cases `(CasesOpening - CasesCarried) + (CasesClosing - CasesCarried)`. This represents total movements.
  `CasesNetChange    ` | `int              `  | The change in cases: `CasesClosing - CasesOpening`. Positive counts represent more new cases identified than resolved; negative counts represent more cases being resolved than identified.
  
- ### `ReportMeasurementsDaily` view
+ ### `ReportCasesDaily` view
 
 An aggregated daily view of case count movements. Each row represents a summary of changes for a single day for a single measure.
 
  | Column | Type | Usage and Interpretation
 |--------|------|----
- `MeasureID         ` | `uniqueidentifier `  | The measurement to which this daily summary applies, relates to the [`Measures` view](Measures-View)
+ `MeasureID         ` | `uniqueidentifier `  | The ID of the measure to which this daily summary relates, from [`Measures` view](Measures-View)
  `MeasureCode       ` | `nvarchar(100)`      | Matching column from the [`Measures` view](Measures-View)
  `ReportDateOpening ` | `datetimeoffset)(0)` | The date of the day for this summary record. Always has the time `00:00`
  `ReportDateClosing` | `datetimeoffset)(0)`  | The end period for the day of this summary. This is usually the *following day* at `00:00`. For the most recent record, this will be the current date and time.<br><br>The `ReportDateOpening` and `ReportDateClosing` are the *exclusive* period for the summary.

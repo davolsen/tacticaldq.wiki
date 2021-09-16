@@ -2,8 +2,8 @@ Tactical DQ is configured using the [`Box` table](Box-Table). Rows with `ObjectT
 
 ObjectName               | Content Type | Description / Usage
 -------------------------|--------------|-----------
-AgentCategoryName        | Text         | The category property for the SQL Server Agent that schedules refresh jobs
-AgentIntervalMinutes     | Decimal      | The time frequency at which the SQL Server Agent job runs
+AgentCategoryName        | Text         | The category property for the SQL Server Agent that schedules refresh tasks
+AgentIntervalMinutes     | Decimal      | The time frequency at which the SQL Server Agent Job runs
 :star:HomePrefix               | Text         | Most TDQ Objects have this prefixed to their name. E.g., if 'dqina_', the Box Table would be called 'dqina_Box' This is used during pack and unpack procedures.
 :star:HomeSchema               | Text         | Most TDQ Objects are created in this schema.
 License                  | Text         | The user license agreement which applies to TDQ
@@ -22,7 +22,7 @@ MailTemplateMeasureError | Text         | This is an email template. This templa
 RefreshPolicyDefault     | Text         | The default refresh policy for measure views when they do not define one. See Adding Measures and Refresh Policy sections
 RefreshTimeOffsetDefault | Decimal      | The default refresh time offset for measure views when they do not define one. See Adding Measures and Refresh Policy sections
 ReportHistoryDays        | Decimal      | The maximum number of days for historical reporting outputs. This helps limit report refresh time.
-SchedulerMaxParallelRefreshes  | Decimal      | The maximum number of simultaneous measurement refresh jobs
+SchedulerMaxParallelRefreshes  | Decimal      | The maximum number of simultaneous refresh tasks
 WorkingTimezoneName      | Text         | The timezone name for people who use TDQ (as opposed to the timezone set on the server, which is usually UTC). See https://en.wikipedia.org/wiki/List_of_time_zone_abbreviations for a list
 
 ## Email Templates
