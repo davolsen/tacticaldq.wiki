@@ -1,13 +1,13 @@
-Measures are views in SQL, augmented with an embedded XML metadata block. Create a view with the following pattern:
+Measures are [SQL View](https://docs.microsoft.com/en-us/sql/t-sql/statements/create-view-transact-sql?view=sql-server-ver15), augmented with an embedded XML metadata block. Create a view with the following pattern:
 
-    CREATE OR ALTER VIEW [{HomeSchema}].[{HomePrefix}{MeasureViewPattern}]{unique token} AS
-    /*<measure>
-    <id>{uniqueidentifier}</id>
-    <code>{Measure Code}</code>
-    <description>{Description of measure}</description>
-    <refreshPolicy>{Continuous|Hourly|Daily|Mo|Tu|We|Th|Fr|Sa|Su}</description>
-    <refreshTimeOffset>{HH:mm}</description>
-    </measure>*/
+    CREATE OR ALTER VIEW [{HomeSchema}].[{HomePrefix}{MeasureViewPattern}{unique token}] AS
+    /*<Measure>
+    <ID>{uniqueidentifier}</ID>
+    <Code>{Measure Code}</Code>
+    <Definition>{Description of measure}</Definition>
+    <RefreshPolicy>{Continuous|Hourly|Daily|Mo|Tu|We|Th|Fr|Sa|Su}</Definition>
+    <RefreshTimeOffset>{HH:mm}</Definition>
+    </Measure>*/
     SELECT Column
     FROM Table
     WHERE Column=Value;
@@ -28,21 +28,21 @@ Take special note of the XML embedded in a comment. This is metadata that is req
 
 > :warning: Warning
 > 
-> tags are \<caseSensitive\>
+> tags are \<UpperCamelCaseSensitive\>
 
-- `<id>{uniqueidentifier}</id>` stands for a GUID to track the measure even if the Measure Code changes. Use may the TSQL function `PRINT NEWID()` to generate one.
+- `<ID>{uniqueidentifier}</ID>` stands for a GUID to track the measure even if the Measure Code changes. Use may the TSQL function `PRINT NEWID()` to generate one.
 
-- `<code>{Measure Code}</code>` stands for the unique organisation meaningful measure code.
+- `<Code>{Measure Code}</Code>` stands for the unique organisation meaningful measure code.
 
-- `<description>{Description of measure}</description>` stands for a organisation meaningful description of the data quality problem identified by the measure.
+- `<Definition>{Description of measure}</Definition>` stands for a organisation meaningful description of the data quality problem identified by the measure.
 
-- `<refreshPolicy>` and `<refreshTimeOffset>` control the frequency and timing at which Refreshes are taken. See details below.
+- `<RefreshPolicy>` and `<RefreshTimeOffset>` control the frequency and timing at which Refreshes are taken. See details below.
 
 ### Refresh Policy and Time Offset
 
-The combination of `<refreshPolicy>` and `<refreshTimeOffset>` tags in the measure metadata determine the *earliest* time when a measure is next refreshed (This can be checked in the view column [`Measures.NextRefresh`](MeasuresView)). When the [Scheduling Agent Job](Scheduling-Agent-Job) runs, any measures that meet the conditions for refresh are scheduled by putting them in the measure [`RefreshesPending`](Schedule-Procedure) queue.
+The combination of `<RefreshPolicy>` and `<RefreshTimeOffset>` tags in the measure metadata determine the *earliest* time when a measure is next refreshed (This can be checked in the view column [`Measures.NextRefresh`](MeasuresView)). When the [Scheduling Agent Job](Scheduling-Agent-Job) runs, any measures that meet the conditions for refresh are scheduled by putting them in the measure [`RefreshesPending`](Schedule-Procedure) queue.
 
-`<refreshPolicy>` is one of ten options. `<refreshTimeOffset>` is a time in the format `HH:mm`, the meaning of which depends on the choice of `<refreshPolicy>`.
+`<RefreshPolicy>` is one of ten options. `<RefreshTimeOffset>` is a time in the format `HH:mm`, the meaning of which depends on the choice of `<RefreshPolicy>`.
 
 | Refresh Policy               | Time Offset Meaning   | Description                                                                                                    |
 |------------------------------|-----------------------|----------------------------------------------------------------------------------------------------------------|
@@ -53,7 +53,7 @@ The combination of `<refreshPolicy>` and `<refreshTimeOffset>` tags in the measu
 
 The *actual* time a measure is refreshed depends on:
 
-a. The [Scheduling Agent Job](Scheduling-Agent-Job), which runs at a set frequency ([Config](Configuration) value `AgentIntervalMinutes`). If the combination of `<refreshPolicy>` and `<refreshTimeOffset>` are not aligned to this frequency, then refresh will be delayed until the next time the task is run.
+a. The [Scheduling Agent Job](Scheduling-Agent-Job), which runs at a set frequency ([Config](Configuration) value `AgentIntervalMinutes`). If the combination of `<RefreshPolicy>` and `<RefreshTimeOffset>` are not aligned to this frequency, then refresh will be delayed until the next time the task is run.
 b. The [`RefreshesPending` queue](Schedule-Procedure), which is a First-in-first-out queue. Refresh will be delayed if there tasks ahead in the queue, and the maximum number of allowed simultaneous refreshes are currently underway ([Config](Configuration) value `SchedulerMaxParallelRefreshes`).
 
 #### Example Scenarios
@@ -79,4 +79,4 @@ Because the refresh policy and time offset does not determine precisely when a r
 
 - :no_entry: With `Hourly` and >=`01:00` a **refresh is impossible**, because this is interpreted as "Every hour, one hour past the hour". One hour past the hour is zero minutes past the next hour.
 
-By contrast `Continuous` always "catches up". Regardless of when the last successful refresh occurred, if it was *at least* `<refreshTimeOffset>` minutes ago, another refresh will re-scheduled.
+By contrast `Continuous` always "catches up". Regardless of when the last successful refresh occurred, if it was *at least* `<RefreshTimeOffset>` minutes ago, another refresh will re-scheduled.
