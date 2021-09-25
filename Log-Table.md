@@ -30,7 +30,7 @@ Extends the `Log` table with additional columns:
 
 An XML formatted version of the `ReportLog` view as follows:
 
-```
+```xml
 <Log>
   <Entry ID="{LogEntryID}">
     <Timestamp>{LogTimestamp}</Timestamp>
@@ -50,4 +50,4 @@ An XML formatted version of the `ReportLog` view as follows:
   </Entry>
   ...
 </Log>
-  ```
+```

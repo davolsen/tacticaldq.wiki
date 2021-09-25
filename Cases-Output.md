@@ -10,12 +10,12 @@ The expected process followed by the external case file management system is as 
 
 1. Get the *List of Case Lists* from the [`OutputCaseLists` view](#outputcaselists)
 2. For each *Case List* identified as `'NEW'`:
-	a. Execute the [`OutputCaseListPublish` procedure](#outputcaselistpublish) with the `MeasureID`. This will mark the *Case List* as `Published`, meaning that in future queries to the [`OutputCaseLists` view](#outputcaselists) it will be marked as `'CUR'`, or as `'OLD'` if it has been superseded
-	b. Construct a file using the XML output
-	c. Either use the provided `CaseListName` or store a mapping of the `RefreshID` to the file location in the external case file management system
+   1. Execute the [`OutputCaseListPublish` procedure](#outputcaselistpublish) with the `MeasureID`. This will mark the *Case List* as `Published`, meaning that in future queries to the [`OutputCaseLists` view](#outputcaselists) it will be marked as `'CUR'`, or as `'OLD'` if it has been superseded
+   2. Construct a file using the XML output
+   3. Either use the provided `CaseListName` or store a mapping of the `RefreshID` to the file location in the external case file management system
 3. For each *Case List* identified as `'OLD'`:
-	a. Remove the case list from distribution by using either the `CaseListName`, or looking up the `RefreshID` in the file location mapping maintained by the external case file management system
-	b. Execute the [`OutputCaseListUnpublish` procedure](#outputcaselistunpublish) with the `RefreshID`. This will mark the *Case List* as `Unpublished`, removing it from the [`OutputCaseLists` view](#outputcaselists)
+   1. Remove the case list from distribution by using either the `CaseListName`, or looking up the `RefreshID` in the file location mapping maintained by the external case file management system
+   2. Execute the [`OutputCaseListUnpublish` procedure](#outputcaselistunpublish) with the `RefreshID`. This will mark the *Case List* as `Unpublished`, removing it from the [`OutputCaseLists` view](#outputcaselists)
 	
 The following diagram depicts the components and processes above:
 
