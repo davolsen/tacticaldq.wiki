@@ -2,26 +2,26 @@ Tactical DQ's core functions are focused on maintaining lists and statistics on 
 
 TDQ does include a set of obtains to support an external case file management system:
 
-* [`OutputCaseLists` view](#outputcaselists): The *Case Lists* for each *Measure*, tracking the *Current*, *New* and *Old* lists.
-* [`OutputCaseListPublish` procedure](#outputcaselistpublish): Returns the current *Case List* for a *Measure* and records it as *Published*
-* [`OutputCaseListUnpublish` procedure](#outputcaselistunpublish): records a case list as *Unpublished*
+* [`OutputCaseLists` view](#OutputCaseLists-View): The *Case Lists* for each *Measure*, tracking the *Current*, *New* and *Old* lists.
+* [`OutputCaseListPublish` procedure](#OutputCaseListPublish-Procedure): Returns the current *Case List* for a *Measure* and records it as *Published*
+* [`OutputCaseListUnpublish` procedure](#OutputCaselistUnpublish-Procedure): records a case list as *Unpublished*
 
 The expected process followed by the external case file management system is as follows:
 
-1. Get the *List of Case Lists* from the [`OutputCaseLists` view](#outputcaselists)
+1. Get the *List of Case Lists* from the [`OutputCaseLists` view](#OutputCaseLists-view)
 2. For each *Case List* identified as `'NEW'`:
-   1. Execute the [`OutputCaseListPublish` procedure](#outputcaselistpublish) with the `MeasureID`. This will mark the *Case List* as `Published`, meaning that in future queries to the [`OutputCaseLists` view](#outputcaselists) it will be marked as `'CUR'`, or as `'OLD'` if it has been superseded
+   1. Execute the [`OutputCaseListPublish` procedure](#OutputCaseListPublish-Procedure) with the `MeasureID`. This will mark the *Case List* as `Published`, meaning that in future queries to the [`OutputCaseLists` view](#OutputCaseLists-view) it will be marked as `'CUR'`, or as `'OLD'` if it has been superseded
    2. Construct a file using the XML output
    3. Either use the provided `CaseListName` or store a mapping of the `RefreshID` to the file location in the external case file management system
 3. For each *Case List* identified as `'OLD'`:
    1. Remove the case list from distribution by using either the `CaseListName`, or looking up the `RefreshID` in the file location mapping maintained by the external case file management system
-   2. Execute the [`OutputCaseListUnpublish` procedure](#outputcaselistunpublish) with the `RefreshID`. This will mark the *Case List* as `Unpublished`, removing it from the [`OutputCaseLists` view](#outputcaselists)
+   2. Execute the [`OutputCaseListUnpublish` procedure](#OutputCaselistUnpublish-Procedure) with the `RefreshID`. This will mark the *Case List* as `Unpublished`, removing it from the [`OutputCaseLists` view](#OutputCaseLists-view)
 	
 The following diagram depicts the components and processes above:
 
 ![Diagram: https://github.com/davolsen/tacticaldq-diagrams/blob/main/Case%20List%20Features.png?raw=true](https://github.com/davolsen/tacticaldq-diagrams/blob/main/Case%20List%20Features.png?raw=true "Case List Features")
 
-### `OutputCaseLists` view {#outputcaselists}
+### `OutputCaseLists` View
 
 Returns a list of *Case Lists*. There is a row for each current Case List, or for which an action is expected.
 
@@ -31,12 +31,12 @@ Returns a list of *Case Lists*. There is a row for each current Case List, or fo
 |`MeasureCode`     |`nvarchar(100)`    |The human-consumable unique code for the *Measure*
 |`RefreshID`       |`int`              |The *Refresh* that resulted in changes to the *Cases*, requiring a new *Case List*. Relates to the [`Refreshes` table](Refreshes-Table)
 |`TimestampStarted`|`datetimeoffset(0)`|The date and time the *Refresh* started.
-|`Published`       |`bit` default 0    |When `1`, indicates that the *Case List* has been extracted and distributed. This by the [`OutputCaseListPublish` procedure](#outputcaselistpublish)
-|`Unpublished`     |`bit` default 0    |When `1`, indicates the *Case List* has been removed from distribution. This is set by the [`OutputCaseListUnpublish` procedure](#outputcaselistunpublish)
-|`CaseListStatus`  |`varchar(3)`       |Either `'NEW'`, `'CUR'` or `'OLD'`. See [below](#caseliststatus) for details.
+|`Published`       |`bit` default 0    |When `1`, indicates that the *Case List* has been extracted and distributed. This by the [`OutputCaseListPublish` procedure](#OutputCaseListPublish-Procedure)
+|`Unpublished`     |`bit` default 0    |When `1`, indicates the *Case List* has been removed from distribution. This is set by the [`OutputCaseListUnpublish` procedure](#OutputCaselistUnpublish-Procedure)
+|`CaseListStatus`  |`varchar(3)`       |Either `'NEW'`, `'CUR'` or `'OLD'`. See [below](#Case-List-Status) for details.
 |`CaseListName`    |`nvarchar(260)`    |An automatically generated filename: `{Measure Code} {Measure Definition} {TimestampStarted}`. The `{Measure Definition}` part is truncated to fit. `{TimestampStarted}` is formatted as `YYYY-MM-DD HHmm`
 
-### Case List Status {#caseliststatus}
+### Case List Status
 
 The `CaseListStatus` field returned from the `OutputCaseLists` view communicates the recency of the case list and the action that should be taken.
 
@@ -53,7 +53,7 @@ Additional notes:
 2. If there are no current cases for a measure but previously published case lists, there will be no case lists with the the `CaseListStatus` of the `CaseListStatus` of `'NEW'` or `'CUR'` and at least one with the status `'OLD'`
 3. If there are no current cases for a measure and all previous case lists have been unpublished, there will be no rows for that measure.
 
-## `OutputCaseListPublish` procedure
+## `OutputCaseListPublish` Procedure
 
 The `OutputCaseListPublish` procedure returns the most current case list. The output is a single row with the following columns:
 
