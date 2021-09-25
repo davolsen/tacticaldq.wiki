@@ -15,6 +15,6 @@ This table contains only *current* cases. The `CasesResolved` Table retains a fu
 
 [^1] Uses the SQL function `BINARY_CHECKSUM()` :information_source: Row checksum is from the measure view, **not** the `Cases` Table. Running `BINARY_CHECKSUM()` on the `Cases` Table will probably not get the same result due to type conversion and the `CasePropertiesExtended` column for views with 10+ columns.
 
-# CasesResolved table
+# CasesResolved table {#casesresolved}
 
 The `CasesResolved` table has the same schema as the `Cases` table, except that the `Resolve` column will be set to the *UTC* date and time when it was deleted. For details, see the [`Refresh` procedure](Refresh-Procedure]
