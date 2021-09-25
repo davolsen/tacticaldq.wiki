@@ -6,15 +6,27 @@ In TDQ *Measures* are sets of rules written in SQL that search for specific data
 
 In TDQ measures are created as SQL Views, referred to as [**Measure views**](Measure-Views), with embedded XML metadata that describe them. The [`Measure` view](Measure-View) and related objects provide information about *Measures* present in the database.
 
-### Case
-
-A *Case* is a specific instance of a data quality issue identified by a *Measure*. Typically this is a record in a specific table, However, in some cases it does not make sense to consider a data quality issue to be a specific record, because it is the disagreement between two records that constitutes the issue. This is why the word *Case* is used. Furthermore, a specific record may be the subject of multiple *Measures*, and so will be represented by multiple *Cases*. It would be misleading to count cases as records in such a situation.
-
-In TDQ cases are stored in the [`Cases` table](Cases-Table). There are various supporting views to examine current and historical cases.
+A [*Measure views*](Measure-Views) returns a *Case List* upon *Refresh*.
 
 ### Refresh
 
-The task of collecting all *Cases* from a *Measure* is called a *Refresh* of that measure.
+The task of collecting all *Cases* from a *Measure* is called a *Refresh* of that measure, or *Refreshing* the *Measure*.
+
+### Case
+
+A *Case* is a specific instance of a data quality issue identified by a *Measure*. Typically this is a specific field of a specific record in a specific table. However, in some cases it does not make sense to consider a data quality issue to be so specific, for example:
+
+* When the data quality issue is related to multiple fields. or example, it may be required for a customer to have a mobile phone or work phone number. A missing mobile phone number on its own is not the specific issue.
+* When the data quality issue is multiple records in the same table. For example, duplicate customer names. It is not one of the duplicates that is the specific issue.
+* When the data quality issue is a conflict disagreement between two records in two separate tables. For example, unshipped sales orders on closed customer accounts. Either the sales order should be reversed, or the customer account re-opened; neither alone are the specific issue
+
+This also means that it is misleading to sum a count of *Cases* over multiple *Measures*, and compare this to record counts. For example, (*Case* Count/Record Count) cannot be considered a "defect rate". A *Measure* may cover multiple objects, and a *Case* multiple records.
+
+In TDQ cases are stored in the [`Cases` table](Cases-Table). There are various supporting views to examine current and historical cases.
+
+### Case List
+
+A *Case List* is a set of *Cases*, for a specific *Measure*, at a point in time. *Case Lists* are used to locate *Cases* and resolve them. They are time sensitive because changes to the data will change the 
 
 ### Schedule
 
