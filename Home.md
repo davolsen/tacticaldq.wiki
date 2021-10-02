@@ -10,7 +10,7 @@ See the [License](License) page for details.
 
 Topics in this wiki are organised around the lifecycle of Tactical DQ.
 
-![Diagram: https://raw.githubusercontent.com/davolsen/tacticaldq-diagrams/main/Life%20Cycle.png](https://raw.githubusercontent.com/davolsen/tacticaldq-diagrams/main/Life%20Cycle.png "Lifecycle")
+![Diagram: https://github.com/davolsen/tacticaldq-diagrams/raw/main/Life%20Cycle.png](https://github.com/davolsen/tacticaldq-diagrams/raw/main/Life%20Cycle.png "Lifecycle")
 
 ### 0. [Introduction](Home#Introduction)
 ### 1. Installation and Configuration
@@ -46,7 +46,7 @@ Tactical DQ is not intended to be a fully featured robust production-ready data 
 - **Single script setup**: Uses a single [“bootstrap script”](Installation#Bootstrap-Script) to deploy into a SQL server. No file management required.
 - **Easy redeployment across environments**: Generate a [“bootstrap script”](Installation#Bootstrap-Script) that mirrors the current environment, on demand.
 - **Simple measure management**: Creating measures is simple and flexible, with embedded XML metadata for portability.
-- **Parallel background job management**. Uses SQL Server’s native Message Queues and Service Broker to manage measurement tasks as parallel background jobs, in conjunction with SQL Server Agent for scheduling.
+- **Parallel background job management**. Uses SQL Server’s native [Message Queues and Service Broker](https://docs.microsoft.com/en-us/sql/database-engine/configure-windows/sql-server-service-broker?view=sql-server-ver15) to manage measurement tasks as parallel background jobs, in conjunction with SQL Server Agent for scheduling.
 - **Point-in-time history**: Uses SQL Server’s native Temporal “System-Versioned” table features to allow detailed progress reporting while minimising storage requirements.
 - **XML report generation**: Outputs XML formatted reporting and case lists for consumption directly into BI and reporting software, for storage as a file.
 - **Email notifications**: Uses SQL Server’s native DB Mail to deliver notifications of changes to case lists and internal errors.

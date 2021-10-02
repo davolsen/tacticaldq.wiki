@@ -1,4 +1,4 @@
-Measures are [SQL View](https://docs.microsoft.com/en-us/sql/t-sql/statements/create-view-transact-sql?view=sql-server-ver15), augmented with an embedded XML metadata block. Create a view with the following pattern:
+In Tactical DQ, *Measures* are [SQL Views](https://docs.microsoft.com/en-us/sql/t-sql/statements/create-view-transact-sql?view=sql-server-ver15), augmented with an embedded XML metadata block. For futher explanation of what a *Measure* **is**, see see [Concepts](Concepts). A *Measure View* is created with the following pattern:
 
     CREATE OR ALTER VIEW [{HomeSchema}].[{HomePrefix}{MeasureViewPattern}{unique token}] AS
     /*<Measure>
@@ -23,6 +23,8 @@ Where in the name of the view:
         
 -   *{unique token}* is anything that makes the view name unique,
     such as a measure code. This has no impact on operation and reporting.
+
+## XML Metadata
 
 Take special note of the XML embedded in a comment. This is metadata that is required by TDQ:
 

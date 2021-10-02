@@ -1,6 +1,6 @@
-*Refresh Schedule* refers to the main event chain in TDQ that collects data.
+*Refresh Schedule* refers to the main event chain in Tactical DQ that collects data. This functionality relies on Microsoft SQL Server features [SQL Server Agent](https://docs.microsoft.com/en-us/sql/ssms/agent/sql-server-agent?view=sql-server-ver15) and [Service Broker](https://docs.microsoft.com/en-us/sql/database-engine/configure-windows/sql-server-service-broker?view=sql-server-ver15).
 
-![Diagram: https://raw.githubusercontent.com/davolsen/tacticaldq-diagrams/main/Refresh Schedule.png](https://raw.githubusercontent.com/davolsen/tacticaldq-diagrams/main/Refresh%20Schedule.png "Refresh Schedule")
+![Diagram: https://github.com/davolsen/tacticaldq-diagrams/raw/main/Refresh%20Schedule.png](https://github.com/davolsen/tacticaldq-diagrams/raw/main/Refresh%20Schedule.png "Refresh Schedule")
 
 In summary:
 

@@ -1,4 +1,4 @@
-This section details the main concepts of the Tactical DQ.
+This section details the main concepts of Tactical DQ.
 
 ### Measure
 
