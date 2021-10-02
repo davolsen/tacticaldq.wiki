@@ -6,7 +6,9 @@ Where `{HomeSchema}`, `{HomePrefix}` and `{MeasureViewPattern}` are the [Config]
 
 The `Measures` view [*Measure views*](Measure-Views), extracts their XML metdata, and returns column data:
 
-## `Measures` view Schema
+## `Measures` view
+
+The `Measures` view has the following output columns:
 
 |Column              |Type              | Usage and Interpretation
 |--------------------|------------------|-------------------------
@@ -32,6 +34,7 @@ A [*Measure view*](Measure-Views) is considered valid when is passes all the fol
 5. The `<Code>` is unique. If two or more measures have the same `<Code>` then all will have `Valid=0` in the `Measures` view, but the `MeasureCode` column will still be populated.
 6. If present, the `<RefreshPolicy>` and `<RefreshTimeOffset>` are valid. See [Add a Measure, Refresh Policy and Time Offset](Measure-Views#Refresh-Policy-and-Time-Offset) for details. These can be omitted, in which case defaults will be used.
 
+# `ReportMeasuresActivityXML` View
 
 
 

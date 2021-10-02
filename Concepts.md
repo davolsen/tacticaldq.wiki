@@ -30,10 +30,10 @@ A *Case List* is a set of *Cases*, for a specific *Measure*, at a point in time.
 
 ### Schedule
 
-The *Refresh* of *Measures* is a reoccurring event, according to the *Measure*'s [metadata](Measure-Views#Refresh-Policy-and-Time-Offset). The frequency of the *Schedule* depends on factors, including the [configuration](Configuration) of the [SQL Agent job](Schedule-Agent) and the refresh policy and time offset for each specific *Measure*.
+The *Refresh* of *Measures* is a reoccurring event, according to the *Measure*'s [metadata](Measure-Views#Refresh-Policy-and-Time-Offset). The frequency of the *Schedule* depends on factors, including the [configuration](Configuration) of the [SQL Agent job](Scheduler-Agent-Job) and the refresh policy and time offset for each specific *Measure*.
 
 In TDQ there is a main operational loop in which:
 
-1. A reoccurring [SQL Agent job](Schedule-Agent) checks triggers the [`Schedule` procedure](Schedule-Procedure)
+1. A reoccurring [SQL Agent job](Scheduler-Agent-Job) checks triggers the [`Schedule` procedure](Schedule-Procedure)
 2. The [`Schedule` procedure](Schedule-Procedure) looks for *Measures* due for *Refresh* and queues a *Refresh* task on the [`RefreshesPending` queue](Schedule-Procedure)
 3. The *Refresh* itself occurs, performed by the [`Refresh` procedure](Refresh-Procedure). A history of *Refresh* events is stored in the [`Refreshes` table](Refreshes-Table). This updates the [`Cases` table](Cases-Table).

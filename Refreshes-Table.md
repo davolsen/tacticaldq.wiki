@@ -11,11 +11,11 @@ Each record in the `Refreshes` table represents a measure refresh. This is discu
 | `CaseColumns` | `nvarchar(1178)` | A concatenated list of the column names that were returned by the measure view, in the format `[Col1],[Col2]...[Coln]`. The order matches the [`Cases.CaseValue1`...`CaseValuen` table columns](Cases-Table)
 | `TimestampStarted` | `datetimeoffset(0)` default=`SYSDATETIMEOFFSET()` | The date and time the measure refresh started.
 | `TimestampCompleted` | `datetimeoffset(0)` nullable | The date and time the measure refresh was completed. When this is `NULL`, it means the measure refresh is still in progress, or that the refresh failed but the exception handler failed to delete the row. Because there is no guarantee, this table should not be used to determine which measures are currently being refreshed.
-| `Published`<br>`Unpublished` | `bit` | Used in the [`ReportCaseLists` view](ReportCaseLists-View) to determine whether a new case list needs to be published. This is marked when the [`Publish` procedure](Publish-Procedure) is called.
+| `Published`<br>`Unpublished` | `bit` | Used in the [`OutputCaseLists view](Cases-Output#OutputCaseLists-View) to determine whether a new case list needs to be published. This is marked when the [`Publish` procedure](Publish-Procedure) is called.
 
 ## Views
 
-### `ReportRefreshesDetail` view
+### `ReportRefreshesDetail` View
 
 
 Augments the `Refreshes` table with statistics from the [`Cases` table](Cases-Table) to provide a view of the changes resulting from a refresh.
@@ -36,7 +36,7 @@ Augments the `Refreshes` table with statistics from the [`Cases` table](Cases-Ta
  `CasesChange       ` | `int              `  | The sum of identified and resolved cases `(CasesOpening - CasesCarried) + (CasesClosing - CasesCarried)`. This represents total movements.
  `CasesNetChange    ` | `int              `  | The change in cases: `CasesClosing - CasesOpening`. Positive counts represent more new cases identified than resolved; negative counts represent more cases being resolved than identified.
  
- ### `ReportCasesDaily` view
+ ### `ReportCasesDaily` View
 
 An aggregated daily view of case count movements. Each row represents a summary of changes for a single day for a single measure.
 

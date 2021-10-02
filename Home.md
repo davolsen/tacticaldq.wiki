@@ -6,23 +6,56 @@ This program is distributed in the hope that it will be useful, but WITHOUT ANY 
 
 See the [License](License) page for details.
 
-# What
-
-Tactical DQ is a lightweight data quality monitoring framework fully contained within an instance of Microsoft SQL Server. The intended use case is where there is little to no existing master data management framework, and a simple low overhead throwaway tool is needed to start monitoring data quality. Typical scenarios are implementing a new reporting data store, or to support data migration as part of an ERP implementation. It is not intended to be a robust fully featured data quality solution.
-
 # Topics
 
 Topics in this wiki are organised around the lifecycle of Tactical DQ.
 
-1. [Installation](Installation)
-2. [Configuration](Configuration)
-3. [Operation](Operation)
-   1. [Condepts](Concepts)
-   2. [Adding *Measures*](Measure-Views)
-   3. [Reporting and Output](Reporting-and-Output)
-   4. [Troubleshooting](Troubleshooting)
-4. [Architecture and Extension](Architecture)
-5. [Uninstallation](Uninstall)
+![Diagram: https://raw.githubusercontent.com/davolsen/tacticaldq-diagrams/main/Life%20Cycle.png](https://raw.githubusercontent.com/davolsen/tacticaldq-diagrams/main/Life%20Cycle.png "Lifecycle")
 
+### 0. [Introduction](Home#Introduction)
+### 1. Installation and Configuration
+   1. [Concepts](Concepts)
+   2. [Installation](Installation)
+   3. [Configuration](Configuration)
+### 2. Operation
+   1. [Adding *Measures*](Measure-Views)
+   2. :star:[Refresh Schedule](Refresh-Schedule). This is the main Event Chain in TDQ
+   3. [Reporting and Output](Reporting)
+   3. [Cases Output](Cases-Output)
+   4. [Troubleshooting](Troubleshooting)
+### 3. Extension and Replication
+   1. [Architecture](Architecture)
+   2. [Bootstrap Generation](Replication#GenerateBootstrapScript-procedure)
+### 4. [Decommissioning](Teardown-Procedure)
 
 Also see [Comparison to DQ-in-a-box](DQiaB-Comparison)
+
+# Introduction
+
+Tactical DQ is a lightweight low overhead data quality monitoring tool fully contained within an instance of Microsoft SQL Server. The *Tactical* in Tactical DQ emphasises low cost fast setup for a fixed lifespan. Uses cases are:
+
+- Data Migration: A software upgrade project which includes a data migration stream. TDQ is used to drive data quality improvements before migration and go-live.
+- BI stack upgrade: New data quality standards are required for a new or upgraded reporting stack. TDQ is used to drive data quality improvements during development and uplift.
+- Integration debugging: An integration point between two pieces of business software is failing due to data quality issues. TDQ can be used to help identify process issues and defects.
+- Stop-gap DQ: There is no existing master data management software or business processes. TDQ can be used as an interim solution while business processes are built out.
+
+Tactical DQ is not intended to be a fully featured robust production-ready data quality solution.
+
+## Key Features
+
+- **Single script setup**: Uses a single [“bootstrap script”](Installation#Bootstrap-Script) to deploy into a SQL server. No file management required.
+- **Easy redeployment across environments**: Generate a [“bootstrap script”](Installation#Bootstrap-Script) that mirrors the current environment, on demand.
+- **Simple measure management**: Creating measures is simple and flexible, with embedded XML metadata for portability.
+- **Parallel background job management**. Uses SQL Server’s native Message Queues and Service Broker to manage measurement tasks as parallel background jobs, in conjunction with SQL Server Agent for scheduling.
+- **Point-in-time history**: Uses SQL Server’s native Temporal “System-Versioned” table features to allow detailed progress reporting while minimising storage requirements.
+- **XML report generation**: Outputs XML formatted reporting and case lists for consumption directly into BI and reporting software, for storage as a file.
+- **Email notifications**: Uses SQL Server’s native DB Mail to deliver notifications of changes to case lists and internal errors.
+- **Built-in source code management**: Maintains its own code repository within the database
+
+## Requirements
+
+- **SQL Server 2016** or later
+- **SQL Server Agent** and **Service Broker** enabled
+- Email required **DB Mail** enabled with **Service Based Authentication** configured
+- The TDQ maintainer will require **sysadmin** privileges on the SQL Server instance
+

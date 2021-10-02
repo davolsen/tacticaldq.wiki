@@ -42,12 +42,12 @@ The main loop of TDQ is as follows:
 	- [`MailSend` procedure](MailSend-Procedure): Sends emails
 	- [`RoundDate` function](RoundDate-Function): Takes a `datetimeoffset` parameter and returns it rounded to the hour or day. Usedby the `Measures` view and various reporting views.
 - #### Reporting Specific
-	- [`ReportCaseLists` view](ReportCaseLists-View): Returns a list of case lists, including their published status and suggested action
+	- [`OutputCaseLists view](Cases-Output#OutputCaseLists-View): Returns a list of case lists, including their published status and suggested action
 - #### Installation and Maintenance
 	- [`Unpack` procedure](Unpack-Procedure): Extracts object create scripts from the `Box` table executes them
-	- [`Pack` procedure](Pack-Procedure): Finds TDQ objects in the current database and stores them in the `Box` table, then executes the [`GenerateBootstrapScript` procedure](Bootstrap-Script)
+	- [`Pack` procedure](Pack-Procedure): Finds TDQ objects in the current database and stores them in the `Box` table, then executes the [`GenerateBootstrapScript` procedure](Installation#Bootstrap-Script)
 		- `PackTableDefinitions` view: Generates create scripts for tables.
-	- [`GenerateBootstrapScript` procedure](Bootstrap-Script): Generates a [Bootstrap script](Bootstrap-Script)
+	- [`GenerateBootstrapScript` procedure](Installation#Bootstrap-Script): Generates a [Bootstrap script](Installation#Bootstrap-Script)
 	- [`AgentConfig` procedure](AgentConfig-Procedure): Configures the SQL Agent Job required by TDQ.
 	- [`SchedulerConfig` procedure](SchedulerConfig-Procedure): Configures the Service Broker objects required by TDQ
 	- [`MailConfig` procedure](MailConfig-Procedure): Configures DB Mail

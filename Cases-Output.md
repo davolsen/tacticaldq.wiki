@@ -21,7 +21,7 @@ The following diagram depicts the components and processes above:
 
 ![Diagram: https://github.com/davolsen/tacticaldq-diagrams/blob/main/Case%20List%20Features.png?raw=true](https://github.com/davolsen/tacticaldq-diagrams/blob/main/Case%20List%20Features.png?raw=true "Case List Features")
 
-### `OutputCaseLists` View
+## `OutputCaseLists` View
 
 Returns a list of *Case Lists*. There is a row for each current Case List, or for which an action is expected.
 
@@ -60,5 +60,5 @@ The `OutputCaseListPublish` procedure returns the most current case list. The ou
 | Column     | Type| Usage and Interpretation
 |------------|-----|-------------------------
 |`RefreshID` |`int`|The *Refresh* that resulted in changes to the *Cases*, requiring a new *Case List*. Relates to the [`Refreshes` table](Refreshes-Table)
-|`MeasureXML` |`xml`|An XML object with *Measure* details, following the format of [`ReportMeasuresActivityXML` view](Measure-Views#reportmeasuresactivityxml)
-|`ReportXML` |`xml`|An XML object the *Case List*, from the [`ReportCasesXML` view](Cases-Table#reportcasesxml)
+|`MeasureXML` |`xml`|An XML object with *Measure* details, following the format of [`ReportMeasuresActivityXML` view](Measures-View#ReportMeasuresActivityXML-View)
+|`ReportXML` |`xml`|An XML object the *Case List*, from the [`ReportCasesXML` view](Cases-Table#ReportCasesXML-View)

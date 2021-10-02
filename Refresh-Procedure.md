@@ -8,3 +8,9 @@ The `Refresh` Procedure takes a Measure `<id>` (uniqueidentifier) or Measure `<c
 > :information_source:
 >
 > The `Cases` Table is a Temporal (System-Versioned) table. A full history is retained. See details in the [`Cases` table](Cases-Table) page.
+
+# `RefreshFromQueue` Procedure
+
+This procedure is executed automatically by the [`RefreshesPending` Service Broker Queue](Refresh-Schedule#RefreshesPending-Service-Broker-Queue) when a refresh task is added by the [`Schedule` procedure](Schedule-Procedure) (technically, the procedure is *Activated* when a *Message* is *Sent* on a *Conversation* using the [`Scheduler` Service Broker Service](Refresh-Schedule#Scheduler-Service-Broker-Service))
+
+The only work the `RefreshFromQueue` procedure does is to *Receive* the next message on the [`RefreshesPending` Service Broker Queue](Refresh-Schedule#RefreshesPending-Service-Broker-Queue), extract the `MeasureID` from the XML message and execute the `Refresh` procedure with the `MeasureID`.
