@@ -4,7 +4,7 @@ This section details the main concepts of Tactical DQ.
 
 In TDQ *Measures* are sets of rules written in SQL that search for specific data quality issues. A *Measure* should be thought of as the **definition** of data quality issues. For example "Customers with an invalid address" or "Stock received than a month ago not invoiced" are definitions of data quality issues. The SQL statement should be thought of as the *mechanism* used to find *Cases* that meet the definition of the measure.
 
-In TDQ, *Measures* are maintained as [SQL Views](https://docs.microsoft.com/en-us/sql/relational-databases/views/views?view=sql-server-ver15), referred to as [**Measure views**](Measure-Views), with embedded XML metadata that describe them. The [`Measure` view](Measure-View) and related objects provide information about *Measures* present in the database.
+In TDQ, *Measures* are maintained as [SQL Views](https://docs.microsoft.com/en-us/sql/relational-databases/views/views?view=sql-server-ver15), referred to as [**Measure views**](Measure-Views), with embedded XML metadata that describe them. The [`Measures` view](Measures-View) and related objects provide information about *Measures* present in the database.
 
 A [*Measure views*](Measure-Views) returns a *Case List* upon *Refresh*.
 
